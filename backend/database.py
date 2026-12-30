@@ -21,7 +21,7 @@ engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
     pool_recycle=300,
-    connect_args={"ssl": {"ca": str(BASE_DIR / "certs" / "ca.pem")}},
+    connect_args={"ssl": {"ca": str(BASE_DIR / "certs" / "isrgrootx1.pem")}},
 )
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
