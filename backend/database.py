@@ -13,11 +13,16 @@ DATABASE_URL = URL.create(
     username=os.getenv("DB_USER"),
     password=os.getenv("DB_PASSWORD"),
     host=os.getenv("DB_HOST"),
-    port=int(os.getenv("DB_PORT", 3306)),
+    port=int(os.getenv("DB_PORT", 4000)),
     database=os.getenv("DB_NAME"),
 )
 
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    pool_recycle=300,
+    connect_args={"ssl": {"ca": str(BASE_DIR / "certs" / "ca.pem")}},
+)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
