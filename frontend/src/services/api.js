@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://127.0.0.1:8000",
+    baseURL: "https://fraudshield-2-g94l.onrender.com",
     headers: {
         "Content-Type": "application/json",
     },
